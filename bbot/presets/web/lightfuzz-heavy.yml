@@ -18,3 +18,5 @@ config:
     wayback:
       urls: True
       parameters: True
+      try_post_as_get: True
+      try_get_as_post: True
