@@ -211,7 +211,14 @@ class wayback(subdomain_enum):
             self.verbose(f"Interesting archived file confirmed: {raw_url}")
             parsed = urlparse(raw_url)
             await self.emit_event(
-                {"description": desc, "url": str(r.url), "host": str(parsed.hostname or "")},
+                {
+                    "description": desc,
+                    "severity": "LOW",
+                    "name": "Interesting Archived File",
+                    "confidence": "MODERATE",
+                    "url": str(r.url),
+                    "host": str(parsed.hostname or ""),
+                },
                 "FINDING",
                 event,
                 tags=["from-wayback", "archived", "interesting-file"],
