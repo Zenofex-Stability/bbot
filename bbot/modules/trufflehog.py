@@ -14,7 +14,7 @@ class trufflehog(BaseModule):
     }
 
     options = {
-        "version": "3.90.8",
+        "version": "3.93.8",
         "config": "",
         "only_verified": True,
         "concurrency": 8,
